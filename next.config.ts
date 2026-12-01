@@ -1,6 +1,8 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
   reactStrictMode: true,
   typescript: {
     ignoreBuildErrors: true,
@@ -8,15 +10,8 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  webpack: (config) => {
-    config.resolve.fallback = {
-      ...config.resolve.fallback,
-      fs: false,
-      net: false,
-      tls: false,
-      encoding: false,
-    };
-    return config;
+  images: {
+    unoptimized: true,
   },
 };
 
